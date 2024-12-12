@@ -65,7 +65,7 @@ function updateCartQuantity(){
     cartQuantity += cartItem.quantity;
   }); 
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-  console.log(cart);
+  
 };
 
 
