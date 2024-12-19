@@ -1,6 +1,12 @@
 import { renderOrderSummary } from "../scripts/checkout/orderSummary.js";
 import { loadFromStorage } from "../data/cart.js";
+import { loadProducts } from "../data/products.js";
 
+beforeAll((done) => {
+  loadProducts(() => {
+    done();
+  });
+});
 
 describe('test suite: renderordersummary', () => {
   it('display the cart',() => {
