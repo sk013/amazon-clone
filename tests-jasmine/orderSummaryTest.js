@@ -1,9 +1,9 @@
 import { renderOrderSummary } from "../scripts/checkout/orderSummary.js";
 import { loadFromStorage } from "../data/cart.js";
-import { loadProducts } from "../data/products.js";
+import { loadProducts, loadProductsFtech} from "../data/products.js";
 
 beforeAll((done) => {
-  loadProducts(() => {
+  loadProductsFtech().then(() => {
     done();
   });
 });
