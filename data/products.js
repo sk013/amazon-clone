@@ -65,7 +65,9 @@ export function loadProductsFtech() {
       }
       return new Product(productDetails);
     });
-  })
+  }).catch(() => {
+    console.log('Unexpected error. Try again later');
+  });
 };
 
 
@@ -82,6 +84,10 @@ export function loadProducts(fun) {
     fun();
   });
   
+  xhr.addEventListener('error',() => {
+    console.log('Unexpected error. Try again later');
+  });
+
   xhr.open('GET','https://supersimplebackend.dev/products');
   xhr.send();
 };
